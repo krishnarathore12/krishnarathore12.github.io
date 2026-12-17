@@ -1,13 +1,15 @@
-# Krishna Rathore
+# A letter from Krishna Rathore
 
-[Portfolio](https://krishnarathore12.github.io/) served by GitHub Pages from the root of `main`. It uses static HTML, CSS and locally hosted fonts. No JavaScript runs in the browser.
+[Read the portfolio](https://krishnarathore12.github.io/). GitHub Pages serves the root of `main`.
 
-## Editing
+The homepage lives in `index.html`, `letter.css` and `letter.js`. It uses local assets and plain links that also work without JavaScript. The script handles project previews and copying the email address. See [artwork credits](assets/credits.md).
 
-Edit the page templates and selected projects in `_src/build.mjs`, the older projects in `_src/archive.json`, the posts in `_src/blog/`, and the styles in `style.css`. The public résumé omits the private phone number.
+## Editing and publishing
 
-Run `node _src/build.mjs` to regenerate the HTML. Preview with `python3 -m http.server 8080 --bind 127.0.0.1`. Commit the generated pages along with source changes. Pushing to main publishes the site.
+Edit the letter directly. Edit the archive templates in `_src/build.mjs`, earlier projects in `_src/archive.json`, essays in `_src/blog/` and archive styles in `style.css`. The public résumé omits the private phone number.
+
+Run `node _src/build.mjs` to regenerate the projects, contact and writing pages. The build leaves the letter intact. Preview with `python3 -m http.server 8080 --bind 127.0.0.1`. Commit the generated pages with the source changes and push to main to publish.
 
 ## Sutra
 
-Run `sh _src/preview.sh` to regenerate the site and refresh the sibling `Portfolio.design` package. From the parent directory, run `sutra snap Portfolio.design desktop` and `sutra snap Portfolio.design mobile`.
+Run `sh _src/preview.sh` to refresh the sibling `Published.design` package. From the parent directory, run `sutra snap Published.design` with each screen ID (`letter`, `mobile`, `preview`).

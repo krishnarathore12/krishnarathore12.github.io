@@ -1,0 +1,131 @@
+const links = [...document.querySelectorAll('.project')];
+const peek = document.querySelector('#peek');
+const visit = peek.querySelector('.visit');
+const capture = peek.querySelector('.capture');
+const dismiss = peek.querySelector('.dismiss');
+const paper = document.querySelector('main');
+let selected, pending, lastPointer, restoring;
+
+function position() {
+  if (!selected) return;
+  const word = selected.getBoundingClientRect();
+  const page = paper.getBoundingClientRect();
+  const w = peek.offsetWidth, h = peek.offsetHeight;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  const fitsMargin = vw - page.right > w + 40;
+  let x, y;
+  if (fitsMargin) {
+    x = (vw + page.right - w) / 2;
+    y = word.top + (word.height - h) / 2;
+  } else {
+    x = Math.max(19, Math.min(vw - w - 19, word.left + (word.width - w) / 2));
+    y = word.top > h + 36 ? word.top - h - 18 : word.bottom + 18;
+  }
+  peek.style.left = x + 'px';
+  peek.style.top = Math.max(21, Math.min(vh - h - 20, y)) + 'px';
+  peek.style.setProperty('--tilt', fitsMargin ? '3deg' : '-1.25deg');
+}
+function hide(restore = false) {
+  clearTimeout(pending);
+  if (!selected) return;
+  const old = selected;
+  selected = null;
+  old.classList.remove('active');
+  old.removeAttribute('aria-describedby');
+  peek.hidden = true;
+  if (restore) {
+    restoring = true;
+    old.focus({preventScroll:true});
+    restoring = false;
+  }
+}
+function show(link, pinned = false) {
+  if (restoring) return;
+  clearTimeout(pending);
+  if (selected && selected !== link) hide();
+  selected = link;
+  link.classList.add('active');
+  link.setAttribute('aria-describedby', 'peek');
+  visit.href = link.href;
+  visit.tabIndex = pinned ? 0 : -1;
+  visit.setAttribute('aria-label','Visit '+link.textContent);
+  peek.classList.toggle('pinned',pinned);
+  capture.src = 'assets/'+link.dataset.id+'-site.webp';
+  capture.alt = link.textContent+' homepage';
+  peek.querySelector('.caption').textContent = link.dataset.note;
+  peek.querySelector('.destination span').textContent = link.textContent;
+  peek.hidden = false;
+  position();
+}
+function later() {
+  if (!peek.classList.contains('pinned')) {
+    clearTimeout(pending);
+    pending = setTimeout(()=>hide(), 240);
+  }
+}
+for(const link of links) {
+  link.addEventListener('pointerenter', e => {
+    if (e.pointerType === 'mouse') show(link);
+  });
+  link.addEventListener('pointerleave', e => {
+    if (e.pointerType === 'mouse') later();
+  });
+  link.addEventListener('focus', () => {
+    if (link.matches(':focus-visible')) show(link);
+  });
+  link.addEventListener('blur', () => {
+    if (selected === link) later();
+  });
+  link.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const pointer = e.pointerType || lastPointer;
+    if (e.detail && (pointer === 'touch' || pointer === 'pen' || matchMedia('(hover: none)').matches)) {
+      if (selected === link && peek.classList.contains('pinned')) return;
+      e.preventDefault();
+      show(link,true);
+    } else {
+      hide();
+    }
+  });
+}
+peek.addEventListener('pointerenter',()=>clearTimeout(pending));
+peek.addEventListener('pointerleave',later);
+dismiss.addEventListener('click',()=>hide(true));
+document.addEventListener('pointerdown',e=>{
+  lastPointer = e.pointerType;
+  if(!peek.contains(e.target) && !e.target.closest('.project')) hide();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && selected) hide(peek.contains(document.activeElement));
+});
+window.addEventListener('resize', position);
+window.addEventListener('scroll',()=>{
+  if(!selected)return;
+  if(peek.classList.contains('pinned')) hide();
+  else position();
+},{passive:true});
+
+const copy = document.querySelector('.copy');
+const message = document.querySelector('[role=status]');
+let reset;
+copy.hidden=false;
+copy.onclick=async()=>{
+  const address = document.querySelector('.email a');
+  try {
+    await navigator.clipboard.writeText(address.textContent);
+    copy.firstElementChild.src='assets/check.svg';
+    message.textContent='Email copied';
+  } catch {
+    const range=document.createRange();
+    range.selectNodeContents(address);
+    const selection=window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    message.textContent='Email selected';
+  }
+  clearTimeout(reset);
+  reset=setTimeout(()=>{message.textContent='';copy.firstElementChild.src='assets/copy.svg'},2100);
+};
+const initial=new URLSearchParams(location.search).get('peek');
+const sample=links.find(link=>link.dataset.id===initial);
+if (sample) document.fonts.ready.then(()=>show(sample));
