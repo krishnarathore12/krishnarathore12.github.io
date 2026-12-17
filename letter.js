@@ -165,3 +165,20 @@ album.addEventListener('click',event=>{
   if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)album.close();
 });
 if (new URLSearchParams(location.search).has('stamps')) stamp.click();
+
+const clue = document.querySelector('.psst');
+if (clue) {
+  clue.hidden = false;
+  clue.onclick = () => stamp.click();
+  const letter = document.querySelector('.directory a');
+  const experience = document.querySelector('.directory a[href$="#experience"]');
+  function markSection() {
+    const atWork = location.hash === '#experience';
+    if (atWork) letter.removeAttribute('aria-current');
+    if (!atWork) letter.setAttribute('aria-current','page');
+    if (atWork) experience.setAttribute('aria-current','location');
+    else experience.removeAttribute('aria-current');
+  }
+  window.addEventListener('hashchange',markSection);
+  markSection();
+}

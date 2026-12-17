@@ -13,11 +13,11 @@ function screen(id,name,url,width,height){
   x+=width+72;
 }
 for(const [id,name,url,desktop,mobile] of [
-  ['letter','Letter','index.html',1561,1701],
+  ['letter','Letter','index.html',1625,1755],
   ['agi','But What After AGI','blog/but-what-after-agi/index.html',3130,3610],
   ['writing','Writing','blog/index.html',1080,980],
   ['hello','Hello World','blog/hello-world/index.html',1070,1000],
-  ['projects','Projects','projects/index.html',2070,1990],
+  ['projects','Projects','projects/index.html',2070,2015],
   ['contact','Contact','contact/index.html',850,844]
 ]){
   screen(id,name,url,1440,desktop);

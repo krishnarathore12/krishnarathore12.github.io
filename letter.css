@@ -223,3 +223,30 @@ html:has(.album[open]){overflow:hidden}
   .leaf h2{font-size:1.22rem}
   .leaf p{font-size:22px;margin:12px auto}
 }
+
+/* Blue pen marks follow the reader through the letter. */
+.psst{font:520 23px/1.35 Hand,cursive;transform:rotate(-2deg);transform-origin:left;color:var(--blue);text-align:left;transition:transform .18s}
+.psst:is(:hover,:focus-visible){transform:rotate(-1deg);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.directory a{position:relative}
+.directory a[aria-current]{color:var(--blue)}
+.directory a::before{
+  content:"";position:absolute;inset:-2px -10px;
+  background:center/100% 100% no-repeat url(assets/ink-circle.svg);
+  pointer-events:none;transform:rotate(-4deg);
+  clip-path:inset(0 100% 0 0);transition:clip-path .24s ease-out
+}
+.directory a[aria-current]::before,.directory a:focus-visible::before{clip-path:inset(0)}
+@media(hover:hover){
+  .directory a:hover::before{clip-path:inset(0)}
+  .directory a:hover{text-decoration:none}
+  .directory:has(a:hover) a[aria-current]:not(:hover)::before{opacity:.24}
+}
+#experience{scroll-margin-top:20vh}
+#experience:target{background:linear-gradient(transparent 72%,#f6e3a5 72% 91%,transparent 91%) no-repeat;background-size:5.45em 1.32em}
+@media(max-width:550px){
+  .directory a::before{inset:0 -7px}
+  .psst{font-size:21px}
+}
+@media(max-width:360px){
+  .directory a::before{inset:0 -5px}
+}

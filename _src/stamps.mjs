@@ -42,7 +42,7 @@ export function stampBook(route) {
   const button=`<button type="button" class="stamp ${current.art==='quill'?'portrait':''}" aria-label="Open stamp book — ${current.title}" aria-haspopup="dialog" title="Open my stamp book" disabled>${artwork(current.art)}</button>`;
   const leaves=collection.map(({route:to,art,title,page,caption,note},i)=>{
     const action=route===to
-      ? '<button class="return" type="button">Back to this page</button>'
+      ? '<button class="return" type="button">Put it back</button>'
       : `<a href="$root/${to?to+'/':''}">${page} <img alt="" src="$root/assets/arrow-right.svg"></a>`;
     return `    <section class="leaf"${route===to?'':' hidden'}>
       <div class="dateline">Stamp ${i+1} of ${collection.length}</div>

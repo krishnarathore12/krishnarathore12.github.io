@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="46" viewBox="0 0 112 46" preserveAspectRatio="none">
+  <g fill="none" stroke="#1b3fa1" stroke-linecap="round">
+    <path vector-effect="non-scaling-stroke" stroke-width="1.35" d="M85 6.2C61-1 12 6 4.2 22.7C-4 40.4 44 45.9 77.1 39.4C104 34 114 23 105.2 14.1C94.2 3 56 .8 31 9.8"/>
+    <path vector-effect="non-scaling-stroke" stroke-width=".65" opacity=".7" d="M38 41.8C15.7 41.2-2 33.2 5.6 21M56 4.7C71 1.7 99.5 7 105.5 15"/>
+  </g>
+</svg>

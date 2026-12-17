@@ -39,6 +39,15 @@ function page(route, title, description, body, post) {
     ? `<a class="back" href="$root/${back[0]}">${icon('arrow-left')}${back[1]}</a><br>${post ? post.meta : 'Krishna Rathore'}`
     : 'Gurgaon, India<br><time datetime="2026-12-18">18 December 2026</time>';
   const {button,dialog} = stampBook(route);
+  const section = post ? 'blog' : route;
+  const directory = [
+    ['', 'Letter'], ['projects','Projects'], ['#experience','Experience'],
+    ['blog','Writing'], ['contact','Contact']
+  ].map(([key,label])=>{
+    const path = key && !key.startsWith('#') ? key+'/' : key;
+    const current = key===section ? ' aria-current="'+(post?'true':'page')+'"' : '';
+    return `      <a href="$root/${path}"${current}>${label}</a>`;
+  }).join('\n');
   const photos = !route || route==='projects';
   const html = `<!doctype html>
 <html lang="en">
@@ -69,11 +78,7 @@ function page(route, title, description, body, post) {
 ${body}
     </article>
     <nav class="directory" aria-label="Site">
-      <a href="$root/">Letter</a>
-      <a href="$root/projects/">Projects</a>
-      <a href="$root/#experience">Experience</a>
-      <a href="$root/blog/">Writing</a>
-      <a href="$root/contact/">Contact</a>
+${directory}
     </nav>
     <footer>
       <div class="sender"><strong>Krishna Rathore</strong>
@@ -127,10 +132,10 @@ ${paragraphs}
 const projectLinks = new Map([...home.matchAll(/<a class="project"[^>]*data-id="([^"]+)"[^>]*>.*?<\/a>/g)]
   .map(([html,id])=>[id,html.replace('src="assets/','src="$root/assets/')]));
 const selected=[
-  ['myself','I made this to move files, links and notes between my phone and laptop over Wi-Fi.'],
+  ['myself','My phone and laptop can finally pass notes over Wi-Fi without using me as the postman.'],
   ['atman','My experiments with AI that runs on your own device, from redacting PDFs to testing interfaces.'],
   ['sutra','A Mac app that puts Claude Code and Codex next to my notes, terminal and live previews.'],
-  ['overflowstack','A starter kit for React and FastAPI that checks the code an AI agent writes after each edit.']
+  ['overflowstack','My answer to “I’ve fixed it.” A React and FastAPI starter kit that checks an agent’s work after every edit.']
 ].map(([id,desc])=>`        <li>${projectLinks.get(id)}<p>${desc}</p></li>`).join('\n');
 const earlier=JSON.parse(text('archive.json')).map(({title,desc,link,github})=>`        <li>
           <a class="demo" href="${escape(link)}">${escape(title)}${out}</a>
@@ -147,5 +152,5 @@ ${earlier}
       </ul>`);
 
 page('contact','Contact','Get in touch with Krishna Rathore.',`      <h1>Write to me.</h1>
-      <p>If you’ve tried something I built, I’d love to hear how it went. What worked? What got in your way?</p>
-      <p>Send me a note at <a class="address" href="mailto:${email}">${email}</a>.</p>`);
+      <p>You can skip the “I hope this email finds you well” bit. Tell me what you’re building, what broke, or what you’re trying to figure out.</p>
+      <p>I’m at <a class="address" href="mailto:${email}">${email}</a>.</p>`);
