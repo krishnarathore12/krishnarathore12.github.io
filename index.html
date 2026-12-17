@@ -14,8 +14,9 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png?v=chakra">
   <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg?v=chakra">
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png?v=chakra">
-  <link rel="stylesheet" href="./letter.css?v=2af11b2cc2">
-  <script defer src="./letter.js?v=af93950639"></script>
+  <link rel="stylesheet" href="./letter.css?v=996d045635">
+  <script defer src="./postcard.js?v=aa5d45a713"></script>
+  <script defer src="./letter.js?v=04b2812323"></script>
 </head>
 <body id="top">
   <main id="content">
@@ -25,25 +26,24 @@
         <button type="button" class="stamp " aria-label="Open stamp book — Ashoka Chakra" aria-haspopup="dialog" title="Open my stamp book" disabled><span class="postage"><img class="chakra" src="./assets/ashoka-chakra.svg" width="84" height="84" alt=""></span></button>
       </header>
       <h1>Hey, I’m Krishna.</h1>
-      <p>I’m an AI engineer at <a href="https://windflow.ai/">Windflow.ai</a>. Lately, I’ve been thinking about how far a photo has to travel to get across a desk.</p>
+      <p>I’m an AI engineer at <a href="https://windflow.ai/">Windflow.ai</a>. Before we get to the AI bit, I have a small question.</p>
 
       <div id="projects" class="passage">
-        <p>My phone and laptop sit a few inches apart. Why should a photo make a round trip to a data centre to get from one to the other?</p>
-        <p>I built an app for sending things to myself. I called it <a class="project" href="https://get-myself.vercel.app/" data-id="myself" data-note="A very short commute" target="_blank" rel="noopener"><img src="assets/myself.svg" alt="">Myself</a>. It moves files, links and notes directly over Wi-Fi.</p>
+        <p>Have you ever emailed yourself a file called <button class="revision" type="button" title="One more edit?" disabled><img src="assets/file-text.svg" alt=""><span aria-live="polite">final_final.pdf</span></button> just to get it from your phone to your laptop?</p>
+        <p>That’s a long trip for a file to take across a desk. So I built <a class="project" href="https://get-myself.vercel.app/" data-id="myself" data-note="A very short commute" target="_blank" rel="noopener"><img src="assets/myself.svg" alt="">Myself</a>. My devices now trade notes, links and files over Wi-Fi.</p>
         <aside class="hint annotation" aria-hidden="true"><span>hover for a peek</span><span class="ink curl"></span></aside>
       </div>
 
-      <p>I’m asking a similar question about AI with <a class="project" href="https://www.atman.ml/" data-id="atman" data-note="No upload required" target="_blank" rel="noopener"><img src="assets/atman.svg" alt="">Atman</a>. Can I hide the personal details in a PDF without handing anyone the original? It turns out a browser is enough.</p>
+      <p>As for the AI bit, I’d rather not upload my bank statement just to black out my address. So, as part of <a class="project" href="https://www.atman.ml/" data-id="atman" data-note="No upload required" target="_blank" rel="noopener"><img src="assets/atman.svg" alt="">Atman</a>, I built <a href="https://masi-zeta.vercel.app/">Masi</a>. It finds personal details in PDFs and lets you redact them right in your browser.</p>
 
-      <p>I write code in <a class="project" href="https://sutra-for-mac.vercel.app/" data-id="sutra" data-note="My desk inside my Mac" target="_blank" rel="noopener"><img src="assets/sutra.png" alt="">Sutra</a>, the Mac app I built to keep Claude Code and Codex alongside my notes and previews. When an agent says “done”, <a class="project" href="https://overflowstack.vercel.app/" data-id="overflowstack" data-note="“Done” is a bold claim." target="_blank" rel="noopener"><img src="assets/overflowstack.svg" alt="">Overflowstack</a> checks its work.</p>
+      <p>I built <a class="project" href="https://sutra-for-mac.vercel.app/" data-id="sutra" data-note="My desk inside my Mac" target="_blank" rel="noopener"><img src="assets/sutra.png" alt="">Sutra</a> to put Claude Code, Codex, my notes and my previews in one Mac window. When an agent says “done”, <a class="project" href="https://overflowstack.vercel.app/" data-id="overflowstack" data-note="“Done” is a bold claim." target="_blank" rel="noopener"><img src="assets/overflowstack.svg" alt="">Overflowstack</a> checks its work.</p>
 
       <p id="experience">At Windflow, I led development of a system that’s helped reviewers assess over 100,000 health insurance claims. I also built Bench, the tool we use to catch our AI agents’ mistakes.</p>
 
       <p>Before Gurgaon, I studied maths and computing at IIT Patna. I co&#8209;founded <a href="https://drive.google.com/file/d/1VUBHkefffFY0pM19k0O_3FvHX9Lc_KO1/view?usp=sharing">Vision</a> there to help people with visual impairments find their way around. I also co-wrote <a href="https://doi.org/10.1007/s41478-026-01120-x">a paper</a> on using neural networks to solve differential equations.</p>
 
-      <p>Now I’m curious. What’s the strangest thing you’ve ever emailed yourself? <a class="reply" href="mailto:krishnarathore393@gmail.com?subject=The%20strangest%20thing%20I%20ever%20emailed%20myself">Write back</a> and tell me.</p>
+      <p>Back to your sent folder. What’s the strangest thing you’ve ever emailed yourself? <a class="reply" href="mailto:krishnarathore393@gmail.com?subject=The%20strangest%20thing%20I%20ever%20emailed%20myself">Write back</a> and tell me.</p>
       <p id="writing" class="ps"><em>P.S.</em> Sometimes I <a href="blog/">write</a> about the questions I can’t answer with code, like <a href="blog/but-what-after-agi/">what comes after AGI</a>.</p>
-      <button type="button" class="psst" aria-haspopup="dialog" hidden>P.P.S. I tucked something behind the stamp.</button>
     </article>
     <nav class="directory" aria-label="Site">
       <a href="./" aria-current="page">Letter</a>
@@ -75,7 +75,7 @@
   <dialog class="album" aria-label="Krishna’s stamp book">
     <button class="close-book" type="button" aria-label="Close stamp book" autofocus><img src="./assets/x.svg" alt=""></button>
     <div aria-live="polite" aria-atomic="true">
-    <section class="leaf">
+    <section class="leaf" data-art="chakra">
       <div class="dateline">Stamp 1 of 6</div>
       <div class="specimen"><span class="postage"><img class="chakra" src="./assets/ashoka-chakra.svg" width="84" height="84" alt=""></span></div>
       <h2>Ashoka Chakra</h2>
@@ -83,7 +83,7 @@
       <p>What’s one everyday thing you wish your computer did a little better?</p>
       <button class="return" type="button">Put it back</button>
     </section>
-    <section class="leaf" hidden>
+    <section class="leaf" data-art="quill" hidden>
       <div class="dateline">Stamp 2 of 6</div>
       <div class="specimen"><img src="./assets/stamps/quill.jpg" class="issue quill" alt=""></div>
       <h2>Quill and inkwell</h2>
@@ -91,7 +91,7 @@
       <p>If you had to write a page by hand tonight, who would you write it for?</p>
       <a href="./blog/">Writing <img alt="" src="./assets/arrow-right.svg"></a>
     </section>
-    <section class="leaf" hidden>
+    <section class="leaf" data-art="wheel" hidden>
       <div class="dateline">Stamp 3 of 6</div>
       <div class="specimen"><img src="./assets/stamps/wheel.jpg" class="issue wheel" alt=""></div>
       <h2>The spinning wheel</h2>
@@ -99,7 +99,7 @@
       <p>If a machine could do all your work, what would you still do by hand?</p>
       <a href="./blog/but-what-after-agi/">But What After AGI? <img alt="" src="./assets/arrow-right.svg"></a>
     </section>
-    <section class="leaf" hidden>
+    <section class="leaf" data-art="trumpets" hidden>
       <div class="dateline">Stamp 4 of 6</div>
       <div class="specimen"><img src="./assets/stamps/trumpets.jpg" class="issue trumpets" alt=""></div>
       <h2>A first hello</h2>
@@ -107,7 +107,7 @@
       <p>What’s something you’d put on the internet if only one friend could see it?</p>
       <a href="./blog/hello-world/">Hello World <img alt="" src="./assets/arrow-right.svg"></a>
     </section>
-    <section class="leaf" hidden>
+    <section class="leaf" data-art="aryabhata" hidden>
       <div class="dateline">Stamp 5 of 6</div>
       <div class="specimen"><img src="./assets/stamps/aryabhata.jpg" class="issue aryabhata" alt=""></div>
       <h2>Aryabhata</h2>
@@ -115,7 +115,7 @@
       <p>What’s the smallest thing you’ve ever built that someone still uses?</p>
       <a href="./projects/">Projects <img alt="" src="./assets/arrow-right.svg"></a>
     </section>
-    <section class="leaf" hidden>
+    <section class="leaf" data-art="airmail" hidden>
       <div class="dateline">Stamp 6 of 6</div>
       <div class="specimen"><img src="./assets/stamps/airmail.jpg" class="issue airmail" alt=""></div>
       <h2>Air mail</h2>
@@ -124,8 +124,26 @@
       <a href="./contact/">Contact <img alt="" src="./assets/arrow-right.svg"></a>
     </section>
     </div>
+    <button class="make-card" type="button" aria-haspopup="dialog">Make a postcard with this stamp</button>
     <button class="previous" type="button" aria-label="Previous stamp"><img src="./assets/arrow-left.svg" alt=""></button>
     <button class="next" type="button" aria-label="Next stamp"><img src="./assets/arrow-right.svg" alt=""></button>
+  </dialog>
+  <dialog class="stationery" aria-labelledby="card-title">
+    <div class="card-tools">
+      <h2 id="card-title">A little post office</h2>
+      <button type="button" class="close-card" aria-label="Close postcard" autofocus><img src="./assets/x.svg" alt=""></button>
+    </div>
+    <canvas width="1500" height="960" aria-label="Preview of your postcard"></canvas>
+    <div class="card-tools">
+      <button class="change" type="button"><img src="./assets/refresh-cw.svg" alt="">Change stamp</button>
+      <span class="stock" aria-live="polite"></span>
+    </div>
+    <label for="message">Your note</label>
+    <textarea id="message" rows="3" maxlength="240" autocomplete="off" spellcheck="false" placeholder="I saw something today that reminded me of you…"></textarea>
+    <div class="card-tools finish">
+      <span role="status" class="privacy">This stays on your device.</span>
+      <button type="button" class="save" disabled><img src="./assets/download.svg" alt="">Save PNG</button>
+    </div>
   </dialog>
 </body>
 </html>

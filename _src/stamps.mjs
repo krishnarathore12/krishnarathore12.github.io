@@ -44,7 +44,7 @@ export function stampBook(route) {
     const action=route===to
       ? '<button class="return" type="button">Put it back</button>'
       : `<a href="$root/${to?to+'/':''}">${page} <img alt="" src="$root/assets/arrow-right.svg"></a>`;
-    return `    <section class="leaf"${route===to?'':' hidden'}>
+    return `    <section class="leaf" data-art="${art}"${route===to?'':' hidden'}>
       <div class="dateline">Stamp ${i+1} of ${collection.length}</div>
       <div class="specimen">${artwork(art)}</div>
       <h2>${title}</h2>
@@ -58,6 +58,7 @@ export function stampBook(route) {
     <div aria-live="polite" aria-atomic="true">
 ${leaves}
     </div>
+    <button class="make-card" type="button" aria-haspopup="dialog">Make a postcard with this stamp</button>
     <button class="previous" type="button" aria-label="Previous stamp"><img src="$root/assets/arrow-left.svg" alt=""></button>
     <button class="next" type="button" aria-label="Next stamp"><img src="$root/assets/arrow-right.svg" alt=""></button>
   </dialog>`;

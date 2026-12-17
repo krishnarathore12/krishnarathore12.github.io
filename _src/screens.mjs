@@ -13,7 +13,7 @@ function screen(id,name,url,width,height){
   x+=width+72;
 }
 for(const [id,name,url,desktop,mobile] of [
-  ['letter','Letter','index.html',1625,1755],
+  ['letter','Letter','index.html',1565,1678],
   ['agi','But What After AGI','blog/but-what-after-agi/index.html',3130,3610],
   ['writing','Writing','blog/index.html',1080,980],
   ['hello','Hello World','blog/hello-world/index.html',1070,1000],
@@ -25,4 +25,6 @@ for(const [id,name,url,desktop,mobile] of [
 }
 screen('preview','Project preview','index.html?peek=atman',1440,1000);
 screen("stamps","Stamp book","projects/index.html?stamps",1280,800);
+screen('postcard','A little post office','contact/index.html?postcard',1280,850);
+screen('postcard-mobile','Postcard mobile','index.html?postcard',390,844);
 writeFileSync(dest+'design.json',JSON.stringify({version:1,screens},null,2)+'\n');

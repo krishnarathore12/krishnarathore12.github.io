@@ -66,6 +66,7 @@ function page(route, title, description, body, post) {
   <link rel="icon" type="image/svg+xml" sizes="any" href="$root/favicon.svg?v=chakra">
   <link rel="apple-touch-icon" href="$root/assets/apple-touch-icon.png?v=chakra">
   <link rel="stylesheet" href="$root/letter.css?v=${revision('letter.css')}">
+  <script defer src="$root/postcard.js?v=${revision('postcard.js')}"></script>
   <script defer src="$root/letter.js?v=${revision('letter.js')}"></script>
 </head>
 <body id="top">
@@ -94,6 +95,7 @@ ${directory}
   </main>
 ${photos ? preview : ''}
 ${dialog}
+${text('postcard.html')}
 </body>
 </html>
 `;
@@ -153,4 +155,5 @@ ${earlier}
 
 page('contact','Contact','Get in touch with Krishna Rathore.',`      <h1>Write to me.</h1>
       <p>You can skip the “I hope this email finds you well” bit. Tell me what you’re building, what broke, or what you’re trying to figure out.</p>
-      <p>I’m at <a class="address" href="mailto:${email}">${email}</a>.</p>`);
+      <p>I’m at <a class="address" href="mailto:${email}">${email}</a>.</p>
+      <button type="button" hidden class="write-card" aria-haspopup="dialog">Or make a postcard for someone you miss.</button>`);

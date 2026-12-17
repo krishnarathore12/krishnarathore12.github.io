@@ -13,3 +13,7 @@ The blue Ashoka Chakra icon is in `favicon.svg`, with raster fallbacks in `favic
 ## Sutra
 
 Run `sh _src/preview.sh` to refresh the sibling `Published.design` package. From the parent directory run `sutra snap Published.design agi` to see the long essay. Screen names and sizes live in `_src/screens.mjs`.
+
+## Postcards
+
+Click a stamp and choose “Make a postcard with this stamp” or open `?postcard`. The editor draws the note locally in the browser and only downloads a PNG when requested. The file `assets/postage.js` contains small copies of the six rendered stamps, loaded only when the editor opens so that PNG export also works in an offline preview. Edit the greetings in `postcard.js`.

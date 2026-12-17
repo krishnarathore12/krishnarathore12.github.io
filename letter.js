@@ -166,19 +166,32 @@ album.addEventListener('click',event=>{
 });
 if (new URLSearchParams(location.search).has('stamps')) stamp.click();
 
-const clue = document.querySelector('.psst');
-if (clue) {
-  clue.hidden = false;
-  clue.onclick = () => stamp.click();
+const experience = document.querySelector('.directory a[href="./#experience"]');
+if (experience) {
   const letter = document.querySelector('.directory a');
-  const experience = document.querySelector('.directory a[href$="#experience"]');
   function markSection() {
     const atWork = location.hash === '#experience';
-    if (atWork) letter.removeAttribute('aria-current');
-    if (!atWork) letter.setAttribute('aria-current','page');
-    if (atWork) experience.setAttribute('aria-current','location');
-    else experience.removeAttribute('aria-current');
+    if (atWork) {
+      letter.removeAttribute('aria-current');
+      experience.setAttribute('aria-current','location');
+    } else {
+      letter.setAttribute('aria-current','page');
+      experience.removeAttribute('aria-current');
+    }
   }
   window.addEventListener('hashchange',markSection);
   markSection();
+}
+
+// There is always one more revision.
+const revision = document.querySelector('.revision');
+if (revision) {
+  const versions = ['final_final.pdf','final_final_2.pdf','actually_final.pdf','USE_THIS_ONE.pdf','wait_wrong_file.pdf','final.pdf'];
+  let index = 0;
+  revision.disabled = false;
+  revision.onclick = () => {
+    index = (index + 1) % versions.length;
+    revision.querySelector('span').textContent = versions[index];
+    revision.title = index === 0 ? 'One more edit?' : 'Just one more…';
+  };
 }

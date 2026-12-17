@@ -1,0 +1,17 @@
+  <dialog class="stationery" aria-labelledby="card-title">
+    <div class="card-tools">
+      <h2 id="card-title">A little post office</h2>
+      <button type="button" class="close-card" aria-label="Close postcard" autofocus><img src="$root/assets/x.svg" alt=""></button>
+    </div>
+    <canvas width="1500" height="960" aria-label="Preview of your postcard"></canvas>
+    <div class="card-tools">
+      <button class="change" type="button"><img src="$root/assets/refresh-cw.svg" alt="">Change stamp</button>
+      <span class="stock" aria-live="polite"></span>
+    </div>
+    <label for="message">Your note</label>
+    <textarea id="message" rows="3" maxlength="240" autocomplete="off" spellcheck="false" placeholder="I saw something today that reminded me of you…"></textarea>
+    <div class="card-tools finish">
+      <span role="status" class="privacy">This stays on your device.</span>
+      <button type="button" class="save" disabled><img src="$root/assets/download.svg" alt="">Save PNG</button>
+    </div>
+  </dialog>

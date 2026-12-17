@@ -14,8 +14,9 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png?v=chakra">
   <link rel="icon" type="image/svg+xml" sizes="any" href="../../favicon.svg?v=chakra">
   <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=chakra">
-  <link rel="stylesheet" href="../../letter.css?v=2af11b2cc2">
-  <script defer src="../../letter.js?v=af93950639"></script>
+  <link rel="stylesheet" href="../../letter.css?v=996d045635">
+  <script defer src="../../postcard.js?v=aa5d45a713"></script>
+  <script defer src="../../letter.js?v=04b2812323"></script>
 </head>
 <body id="top">
   <main id="content">
@@ -69,7 +70,7 @@
   <dialog class="album" aria-label="Krishna’s stamp book">
     <button class="close-book" type="button" aria-label="Close stamp book" autofocus><img src="../../assets/x.svg" alt=""></button>
     <div aria-live="polite" aria-atomic="true">
-    <section class="leaf" hidden>
+    <section class="leaf" data-art="chakra" hidden>
       <div class="dateline">Stamp 1 of 6</div>
       <div class="specimen"><span class="postage"><img class="chakra" src="../../assets/ashoka-chakra.svg" width="84" height="84" alt=""></span></div>
       <h2>Ashoka Chakra</h2>
@@ -77,7 +78,7 @@
       <p>What’s one everyday thing you wish your computer did a little better?</p>
       <a href="../../">My letter <img alt="" src="../../assets/arrow-right.svg"></a>
     </section>
-    <section class="leaf" hidden>
+    <section class="leaf" data-art="quill" hidden>
       <div class="dateline">Stamp 2 of 6</div>
       <div class="specimen"><img src="../../assets/stamps/quill.jpg" class="issue quill" alt=""></div>
       <h2>Quill and inkwell</h2>
@@ -85,7 +86,7 @@
       <p>If you had to write a page by hand tonight, who would you write it for?</p>
       <a href="../../blog/">Writing <img alt="" src="../../assets/arrow-right.svg"></a>
     </section>
-    <section class="leaf">
+    <section class="leaf" data-art="wheel">
       <div class="dateline">Stamp 3 of 6</div>
       <div class="specimen"><img src="../../assets/stamps/wheel.jpg" class="issue wheel" alt=""></div>
       <h2>The spinning wheel</h2>
@@ -93,7 +94,7 @@
       <p>If a machine could do all your work, what would you still do by hand?</p>
       <button class="return" type="button">Put it back</button>
     </section>
-    <section class="leaf" hidden>
+    <section class="leaf" data-art="trumpets" hidden>
       <div class="dateline">Stamp 4 of 6</div>
       <div class="specimen"><img src="../../assets/stamps/trumpets.jpg" class="issue trumpets" alt=""></div>
       <h2>A first hello</h2>
@@ -101,7 +102,7 @@
       <p>What’s something you’d put on the internet if only one friend could see it?</p>
       <a href="../../blog/hello-world/">Hello World <img alt="" src="../../assets/arrow-right.svg"></a>
     </section>
-    <section class="leaf" hidden>
+    <section class="leaf" data-art="aryabhata" hidden>
       <div class="dateline">Stamp 5 of 6</div>
       <div class="specimen"><img src="../../assets/stamps/aryabhata.jpg" class="issue aryabhata" alt=""></div>
       <h2>Aryabhata</h2>
@@ -109,7 +110,7 @@
       <p>What’s the smallest thing you’ve ever built that someone still uses?</p>
       <a href="../../projects/">Projects <img alt="" src="../../assets/arrow-right.svg"></a>
     </section>
-    <section class="leaf" hidden>
+    <section class="leaf" data-art="airmail" hidden>
       <div class="dateline">Stamp 6 of 6</div>
       <div class="specimen"><img src="../../assets/stamps/airmail.jpg" class="issue airmail" alt=""></div>
       <h2>Air mail</h2>
@@ -118,8 +119,26 @@
       <a href="../../contact/">Contact <img alt="" src="../../assets/arrow-right.svg"></a>
     </section>
     </div>
+    <button class="make-card" type="button" aria-haspopup="dialog">Make a postcard with this stamp</button>
     <button class="previous" type="button" aria-label="Previous stamp"><img src="../../assets/arrow-left.svg" alt=""></button>
     <button class="next" type="button" aria-label="Next stamp"><img src="../../assets/arrow-right.svg" alt=""></button>
+  </dialog>
+  <dialog class="stationery" aria-labelledby="card-title">
+    <div class="card-tools">
+      <h2 id="card-title">A little post office</h2>
+      <button type="button" class="close-card" aria-label="Close postcard" autofocus><img src="../../assets/x.svg" alt=""></button>
+    </div>
+    <canvas width="1500" height="960" aria-label="Preview of your postcard"></canvas>
+    <div class="card-tools">
+      <button class="change" type="button"><img src="../../assets/refresh-cw.svg" alt="">Change stamp</button>
+      <span class="stock" aria-live="polite"></span>
+    </div>
+    <label for="message">Your note</label>
+    <textarea id="message" rows="3" maxlength="240" autocomplete="off" spellcheck="false" placeholder="I saw something today that reminded me of you…"></textarea>
+    <div class="card-tools finish">
+      <span role="status" class="privacy">This stays on your device.</span>
+      <button type="button" class="save" disabled><img src="../../assets/download.svg" alt="">Save PNG</button>
+    </div>
   </dialog>
 </body>
 </html>
