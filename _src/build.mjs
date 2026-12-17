@@ -68,13 +68,13 @@ function page(route, title, description, body, post) {
       </header>
 ${body}
     </article>
-    ${route ? `<nav class="directory" aria-label="Site">
+    <nav class="directory" aria-label="Site">
       <a href="$root/">Letter</a>
       <a href="$root/projects/">Projects</a>
       <a href="$root/#experience">Experience</a>
       <a href="$root/blog/">Writing</a>
       <a href="$root/contact/">Contact</a>
-    </nav>` : ''}
+    </nav>
     <footer>
       <div class="sender"><strong>Krishna Rathore</strong>
         <div class="email"><a href="mailto:${email}">${email}</a>

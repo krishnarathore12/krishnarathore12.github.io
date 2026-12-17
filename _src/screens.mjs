@@ -13,7 +13,7 @@ function screen(id,name,url,width,height){
   x+=width+72;
 }
 for(const [id,name,url,desktop,mobile] of [
-  ['letter','Letter','index.html',1508,1650],
+  ['letter','Letter','index.html',1561,1701],
   ['agi','But What After AGI','blog/but-what-after-agi/index.html',3130,3610],
   ['writing','Writing','blog/index.html',1080,980],
   ['hello','Hello World','blog/hello-world/index.html',1070,1000],
