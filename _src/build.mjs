@@ -62,9 +62,9 @@ function page(route, title, description, body, post) {
   <meta property="og:description" content="${escape(description)}">
   <meta property="og:url" content="${base+output}">
   <meta property="og:type" content="${post?'article':'website'}">
-  <link rel="icon" type="image/png" sizes="32x32" href="$root/assets/favicon-32.png">
-  <link rel="icon" type="image/svg+xml" sizes="any" href="$root/favicon.svg">
-  <link rel="apple-touch-icon" href="$root/assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="$root/assets/favicon-32.png?v=chakra">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="$root/favicon.svg?v=chakra">
+  <link rel="apple-touch-icon" href="$root/assets/apple-touch-icon.png?v=chakra">
   <link rel="stylesheet" href="$root/letter.css?v=${revision('letter.css')}">
   <script defer src="$root/letter.js?v=${revision('letter.js')}"></script>
 </head>

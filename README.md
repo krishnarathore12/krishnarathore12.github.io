@@ -8,7 +8,7 @@ The homepage copy lives in `_src/home.html`. Edit essays in `_src/blog/` individ
 
 Run `node _src/build.mjs` to regenerate the HTML. Preview with `python3 -m http.server 8080 --bind 127.0.0.1`. Commit the generated pages with the source changes and push to main to publish.
 
-The custom stamp icon is in `favicon.svg`, with raster fallbacks in `favicon.ico`, `assets/favicon-32.png` and `assets/apple-touch-icon.png`. The public résumé omits the private phone number.
+The blue Ashoka Chakra icon is in `favicon.svg`, with raster fallbacks in `favicon.ico`, `assets/favicon-32.png` and `assets/apple-touch-icon.png`. The public résumé omits the private phone number.
 
 ## Sutra
 

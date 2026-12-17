@@ -6,7 +6,7 @@
 
 ## India Post stamp
 
-[India Post, 1947 national flag stamp, 3½ annas](https://commons.wikimedia.org/wiki/File:1947_India_Flag_3%C2%BD_annas.jpg). Issued 21 November 1947. Scanned by Premnath Kudva. The original scan is stored as `assets/india-1947.jpg`. The stamp is the browser tab icon.
+[India Post, 1947 national flag stamp, 3½ annas](https://commons.wikimedia.org/wiki/File:1947_India_Flag_3%C2%BD_annas.jpg). Issued 21 November 1947. Scanned by Premnath Kudva. The original scan is stored as `assets/india-1947.jpg`.
 
 [Government Open Data License – India](https://www.data.gov.in/government-open-data-license-india)
 
@@ -26,4 +26,4 @@ The following India Post images come from Wikimedia Commons under the [Governmen
 - [Republic of India, 1950, spinning wheel](https://commons.wikimedia.org/wiki/File:1950_Republic_India_04.jpg), scanned by Premnath Kudva
 - [Aryabhata satellite, 1975](https://commons.wikimedia.org/wiki/File:Stamp_of_India_-_1975_-_Colnect_372793_-_Aryabhata_Satellite.jpeg), via Colnect
 
-The navy stamp with a cream K used as the browser icon is a custom monogram.
+The browser and touch icons use the Ashoka Chakra vector credited above.
