@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Krishna Rathore</title>
+  <g fill="#183c90">
+    <rect x="1" y="1" width="30" height="30" rx="2"/>
+    <path d="M3 1H29V31H3Z M1 3V29H31V3Z" stroke="#183c90" stroke-width="2" stroke-dasharray="3 2.2"/>
+  </g>
+  <path fill="#fff8e2" d="M6 6H16V7.6L13 8.1V16L21 8.1L18.6 7.6V6H27V7.6L24 8.2L17 15L25.2 24L27 24.5V26H17V24.5L19.5 24L13 16.6V24L16 24.5V26H6V24.5L9 24V8L6 7.5Z"/>
+</svg>

@@ -1,8 +1,9 @@
+const assets = new URL("assets/", document.currentScript.src);
 const links = [...document.querySelectorAll('.project')];
 const peek = document.querySelector('#peek');
-const visit = peek.querySelector('.visit');
-const capture = peek.querySelector('.capture');
-const dismiss = peek.querySelector('.dismiss');
+const visit = peek?.querySelector('.visit');
+const capture = peek?.querySelector('.capture');
+const dismiss = peek?.querySelector('.dismiss');
 const paper = document.querySelector('main');
 let selected, pending, lastPointer, restoring;
 
@@ -50,7 +51,7 @@ function show(link, pinned = false) {
   visit.tabIndex = pinned ? 0 : -1;
   visit.setAttribute('aria-label','Visit '+link.textContent);
   peek.classList.toggle('pinned',pinned);
-  capture.src = 'assets/'+link.dataset.id+'-site.webp';
+  capture.src = new URL(link.dataset.id+'-site.webp', assets).href;
   capture.alt = link.textContent+' homepage';
   peek.querySelector('.caption').textContent = link.dataset.note;
   peek.querySelector('.destination span').textContent = link.textContent;
@@ -88,12 +89,12 @@ for(const link of links) {
     }
   });
 }
-peek.addEventListener('pointerenter',()=>clearTimeout(pending));
-peek.addEventListener('pointerleave',later);
-dismiss.addEventListener('click',()=>hide(true));
+peek?.addEventListener('pointerenter',()=>clearTimeout(pending));
+peek?.addEventListener('pointerleave',later);
+dismiss?.addEventListener('click',()=>hide(true));
 document.addEventListener('pointerdown',e=>{
   lastPointer = e.pointerType;
-  if(!peek.contains(e.target) && !e.target.closest('.project')) hide();
+  if(peek && !peek.contains(e.target) && !e.target.closest('.project')) hide();
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape' && selected) hide(peek.contains(document.activeElement));
@@ -113,7 +114,7 @@ copy.onclick=async()=>{
   const address = document.querySelector('.email a');
   try {
     await navigator.clipboard.writeText(address.textContent);
-    copy.firstElementChild.src='assets/check.svg';
+    copy.firstElementChild.src=new URL('check.svg',assets).href;
     message.textContent='Email copied';
   } catch {
     const range=document.createRange();
@@ -124,7 +125,7 @@ copy.onclick=async()=>{
     message.textContent='Email selected';
   }
   clearTimeout(reset);
-  reset=setTimeout(()=>{message.textContent='';copy.firstElementChild.src='assets/copy.svg'},2100);
+  reset=setTimeout(()=>{message.textContent='';copy.firstElementChild.src=new URL('copy.svg',assets).href},2100);
 };
 const initial=new URLSearchParams(location.search).get('peek');
 const sample=links.find(link=>link.dataset.id===initial);

@@ -10,7 +10,7 @@
 }
 *{box-sizing:border-box}
 body,h1,p{margin:0}
-body{position:relative}body:before{content:"";position:absolute;inset:0;background:url(assets/grain.svg) repeat;mix-blend-mode:multiply;opacity:.065;pointer-events:none;z-index:6}
+body{position:relative;min-height:100vh}body:before{content:"";position:absolute;inset:0;background:url(assets/grain.svg) repeat;mix-blend-mode:multiply;opacity:.065;pointer-events:none;z-index:6}
 main{width:min(680px,88%);margin:auto;padding:74px 0 64px}
 button{color:inherit;cursor:pointer;padding:0;border:0;background:none}
 a{color:inherit;text-underline-offset:.15em;text-decoration-color:#9a9892;text-decoration-thickness:1px;text-decoration-skip-ink:auto;transition:color .16s,text-decoration-color .16s}
@@ -111,4 +111,54 @@ body:has(.photo:not([hidden])) .hint{opacity:0}
   .photo{width:min(75vh,300px);padding:8px}
   .photo .caption{display:none}
   .destination{padding:0}
+}
+
+/* The archive shares the letterhead, reading width and sign-off. */
+.back,.source,.read-next a{display:inline-flex;align-items:center;gap:7px}
+.back{color:var(--blue);text-decoration:none;margin-bottom:4px}
+.back:hover,.source:hover,.read-next a:hover,.directory a:hover{text-decoration:underline}
+.back img,.demo img,.source img,h3 img,.read-next img{
+  width:1em;height:1em;filter:brightness(0) saturate(100%) invert(20%) sepia(70%) saturate(2190%) hue-rotate(211deg) brightness(87%)
+}
+.back img{width:16px;height:16px}
+h1,h2,h3{text-wrap:balance}
+h2{font-size:1.68rem;font-weight:440;line-height:1.15;letter-spacing:-.035em;margin:54px 0 23px}
+h3{font-weight:470;font-size:1.27rem;line-height:1.18;margin:9px 0;letter-spacing:-.025em}
+h3 a,.demo,.read-next a,.address{color:var(--blue);font-style:italic;text-decoration-color:#778fc4}
+h3 img,.demo img{width:.74em;height:.74em;margin-left:7px;vertical-align:-.04em}
+ul{list-style:none;padding:0;margin:0}
+.essays li+li{margin-top:36px}
+h3+p,.work p{font-size:.92rem;line-height:1.48}
+.work li{position:relative;margin-bottom:28px}
+.work .project,.demo{font-size:1.12rem;letter-spacing:-.025em}
+.work p{margin:4px 0}
+.archive li{border-top:1px solid #d9d5cc;padding-top:18px;margin-bottom:21px}
+.source{float:right;min-height:36px;font:460 13px/1.4 Geist,sans-serif;gap:2px;color:var(--blue);text-decoration:none}
+.archive p{clear:both}
+.address{overflow-wrap:anywhere}
+.end{margin-top:32px}
+.read-next{margin-top:44px}
+.read-next .dateline{display:block}
+.read-next a{font-size:1.12rem;letter-spacing:-.025em}
+.read-next img{width:19px}
+.directory{font:470 14px/1.4 Geist,sans-serif;gap:8px 24px;flex-wrap:wrap;margin-top:59px}
+.directory a{min-height:32px;text-decoration:none}
+.directory+footer{margin-top:12px}
+@media(max-width:550px){
+  .back{margin-bottom:3px}
+  h2{margin:40px 0 18px}
+  h3{font-size:1.2rem}
+  .directory{gap:2px 16px;font-size:13px;margin-top:39px}
+  .work li{margin-bottom:23px}
+  .work .project,.demo{font-size:1.08rem}
+  .read-next{margin-top:34px}
+}
+.essay .end{margin-bottom:12px}
+.essay .reply{font-size:.9rem}
+@media(min-width:781px){
+  .essay h1{margin-top:76px}
+}
+@media(max-width:360px){
+  .essay .postage{width:26vw;top:-4px}
+  .directory{gap:3px 10px;font-size:12px}
 }
