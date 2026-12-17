@@ -1,16 +1,7 @@
-import Link from "next/link";
-import { notFound } from "next/navigation";
+But What After AGI?
+January 18, 2026
 
-// Blog posts data
-const posts: Record<string, {
-  title: string;
-  date: string;
-  content: string;
-}> = {
-  "but-what-after-agi": {
-    title: "But What After AGI?",
-    date: "January 18, 2026",
-    content: `Heyy, this is my first real blog and I am very confused about how to contemplate my thoughts and write a little structured, sensible essay. So this piece of text will reflect my thoughts on the existential crisis around AI.
+Heyy, this is my first real blog and I am very confused about how to contemplate my thoughts and write a little structured, sensible essay. So this piece of text will reflect my thoughts on the existential crisis around AI.
 
 As we all use chatbots like Gemini (free pro :)), ChatGPT, and Perplexity, sometimes I think while doing any mundane task that could easily be done by AI for example, while typing a long paragraph or solving a LeetCode problem. This thought follows with a sense of uselessness and replaceability. I mean, currently the economic contribution of AI agents is negligible, but I think about what happens when their contribution to GDP grows as they are adopted and start providing value in real work. Some of us can see that change as we are at the forefront of tech. But when the data entry job is lost or the sales caller job is gone, wouldn't there be a huge surge in unemployment and a rise in income inequality even more?
 
@@ -24,56 +15,4 @@ I think the future is like Schrödinger's cat where it is alive and dead at the 
 
 Thanks for reading through.
 
-_end_of_transmission`,
-  },
-  "hello-world": {
-    title: "Hello World — My First Blog",
-    date: "January 17, 2026",
-    content: `Today I created my website and this is my first blog!
-
-I'm finally ready to share my corner of the internet. This portfolio will serve as a home for my projects, thoughts, and experiments.
-
-Stay tuned for more posts about tech, design and whatever else catches my interest.
-
-_end_of_transmission`,
-  },
-};
-
-// Generate static params for all blog posts
-export function generateStaticParams() {
-  return Object.keys(posts).map((slug) => ({
-    slug,
-  }));
-}
-
-interface PageProps {
-  params: Promise<{ slug: string }>;
-}
-
-export default async function BlogPost({ params }: PageProps) {
-  const { slug } = await params;
-  const post = posts[slug];
-
-  if (!post) {
-    notFound();
-  }
-
-  return (
-    <div>
-      <Link href="/blog" className="text-muted text-sm hover:underline mb-6 inline-block">
-        ← back to blog
-      </Link>
-      
-      <article className="mt-4">
-        <header className="mb-6 border-b header-border pb-4">
-          <h1 className="text-xl font-bold text-bold mb-2">{post.title}</h1>
-          <time className="text-date text-sm">{post.date}</time>
-        </header>
-        
-        <div className="blog-content text-muted leading-relaxed whitespace-pre-line">
-          {post.content}
-        </div>
-      </article>
-    </div>
-  );
-}
+_end_of_transmission

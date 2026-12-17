@@ -1,0 +1,10 @@
+Hello World — My First Blog
+January 17, 2026
+
+Today I created my website and this is my first blog!
+
+I'm finally ready to share my corner of the internet. This portfolio will serve as a home for my projects, thoughts, and experiments.
+
+Stay tuned for more posts about tech, design and whatever else catches my interest.
+
+_end_of_transmission
