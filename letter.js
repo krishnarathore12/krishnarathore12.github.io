@@ -130,3 +130,38 @@ copy.onclick=async()=>{
 const initial=new URLSearchParams(location.search).get('peek');
 const sample=links.find(link=>link.dataset.id===initial);
 if (sample) document.fonts.ready.then(()=>show(sample));
+
+// Keep the stamp a quiet detail until someone opens the album.
+const stamp = document.querySelector('.stamp');
+const album = document.querySelector('.album');
+const leaves = [...album.querySelectorAll('.leaf')];
+const first = leaves.findIndex(leaf => !leaf.hidden);
+let page = first;
+function turnTo(index) {
+  leaves[page].hidden = true;
+  page = (index + leaves.length) % leaves.length;
+  leaves[page].hidden = false;
+  album.scrollTop = 0;
+}
+stamp.disabled = false;
+stamp.addEventListener('click',()=>{
+  hide();
+  turnTo(first);
+  album.showModal();
+});
+album.querySelector('.previous').onclick=()=>turnTo(page-1);
+album.querySelector('.next').onclick=()=>turnTo(page+1);
+album.querySelector('.close-book').onclick=album.querySelector('.return').onclick=()=>album.close();
+album.addEventListener('keydown',event=>{
+  const step = {ArrowLeft:-1,ArrowRight:1}[event.key];
+  if (!step || event.metaKey || event.altKey || event.ctrlKey) return;
+  event.preventDefault();
+  if(event.target.closest('.leaf'))album.querySelector(step>0?'.next':'.previous').focus();
+  turnTo(page+step);
+});
+album.addEventListener('click',event=>{
+  if(event.target!==album)return;
+  const r=album.getBoundingClientRect();
+  if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)album.close();
+});
+if (new URLSearchParams(location.search).has('stamps')) stamp.click();

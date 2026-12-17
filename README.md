@@ -4,7 +4,7 @@
 
 ## Editing and publishing
 
-The homepage copy lives in `_src/home.html`. Edit essays in `_src/blog/` and earlier projects in `_src/archive.json`. All pages share the letterhead, footer and metadata in `_src/build.mjs`, the stylesheet `letter.css` and the script `letter.js`. Project previews use `_src/preview.html` and local screenshots. See [artwork credits](assets/credits.md).
+The homepage copy lives in `_src/home.html`. Edit essays in `_src/blog/` individual stamps and prompts in `_src/stamps.mjs`, and earlier projects in `_src/archive.json`. All pages share the letterhead, footer and metadata in `_src/build.mjs`, the stylesheet `letter.css` and the script `letter.js`. Project previews use `_src/preview.html` and local screenshots. See [artwork credits](assets/credits.md).
 
 Run `node _src/build.mjs` to regenerate the HTML. Preview with `python3 -m http.server 8080 --bind 127.0.0.1`. Commit the generated pages with the source changes and push to main to publish.
 

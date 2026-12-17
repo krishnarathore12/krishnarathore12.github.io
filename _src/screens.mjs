@@ -24,4 +24,5 @@ for(const [id,name,url,desktop,mobile] of [
   screen(id==='letter'?'mobile':id+'-mobile',name+' mobile',url,390,mobile);
 }
 screen('preview','Project preview','index.html?peek=atman',1440,1000);
+screen("stamps","Stamp book","projects/index.html?stamps",1280,800);
 writeFileSync(dest+'design.json',JSON.stringify({version:1,screens},null,2)+'\n');

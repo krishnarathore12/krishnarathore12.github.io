@@ -19,10 +19,10 @@ a:hover,a:focus-visible{color:var(--blue);text-decoration-color:currentColor}
 ::selection{background:#dce3ff;color:#0d318f}
 header,.passage{position:relative}
 .dateline{font:450 13px/1.72 Mono,monospace;color:#67655d;letter-spacing:-.017em}
+.stamp{position:absolute;top:-18px;right:-7px;width:178px;transform:rotate(8deg);mix-blend-mode:multiply}
 .postage{
-  position:absolute;top:-18px;right:-7px;width:178px;aspect-ratio:510/310;
+  display:block;position:relative;width:100%;aspect-ratio:510/310;
   background:url(assets/india-1947.jpg) center/100% 100% no-repeat;
-  transform:rotate(8deg);mix-blend-mode:multiply;
   clip-path:inset(4.5% 3.9% 4.4% 2.7%);
   mask:
     radial-gradient(circle at 50% 3.9%,transparent 2.04%,#000 2.4%) 3.5% 0 / 3.42% 100% repeat-x,
@@ -84,7 +84,7 @@ body:has(.photo:not([hidden])) .hint{opacity:0}
 @media(max-width:780px){
   :root{font-size:22px}
   main{padding-top:61px}
-  .postage{width:148px;right:-3px}
+  .stamp{width:148px;right:-3px}
   h1{margin-top:53px}
   footer{gap:16px;align-items:flex-start;flex-direction:column}
 }
@@ -92,7 +92,7 @@ body:has(.photo:not([hidden])) .hint{opacity:0}
   :root{font-size:20px;line-height:1.52}
   main{padding:44px 0 32px;width:87%}
   .dateline{font-size:11px;line-height:1.68}
-  .postage{top:-9px;right:-3px;width:min(34vw,127px)}
+  .stamp{top:-9px;right:-3px;width:min(34vw,127px)}
   h1{font-size:clamp(36px,10.7vw,54px);margin:53px 0 25px}
   p{margin-bottom:20px}
   footer{padding-top:22px;margin-top:32px;gap:14px}
@@ -159,6 +159,67 @@ h3+p,.work p{font-size:.92rem;line-height:1.48}
   .essay h1{margin-top:76px}
 }
 @media(max-width:360px){
-  .essay .postage{width:26vw;top:-4px}
+  .essay .stamp{width:26vw;top:-4px}
   .directory{gap:3px 10px;font-size:12px}
+}
+
+/* Scanned postage, set in a perforated paper frame. */
+.stamp{transition:transform .24s ease;cursor:zoom-in}
+.stamp:not(:disabled):is(:hover,:focus-visible){transform:translateY(-4px) rotate(1deg) scale(1.05)}
+.stamp.portrait{width:84px;right:6px;transform:rotate(-6deg)}
+.stamp:has(.wheel,.trumpets,.aryabhata){width:147px}
+.stamp:has(.wheel){transform:rotate(-6deg)}
+.issue{
+  display:block;width:100%;height:auto;
+  --h:3.6%;--v:4.9%;--edge:4.7%;--side:4%;
+  clip-path:inset(var(--edge) 4%);
+  mask:
+    radial-gradient(circle at 50% var(--edge),transparent 1.8%,#000 2%) 0 0 / var(--h) 100% repeat-x,
+    radial-gradient(circle at 50% calc(100% - var(--edge)),transparent 1.8%,#000 2%) 0 0 / var(--h) 100% repeat-x,
+    radial-gradient(circle at var(--side) 50%,transparent 1.32%,#000 1.5%) 0 0 / 100% var(--v) repeat-y,
+    radial-gradient(circle at calc(100% - var(--side)) 50%,transparent 1.32%,#000 1.5%) 0 0 / 100% var(--v) repeat-y;
+  mask-composite:intersect;
+}
+.quill{--h:5%;--v:3.7%;--edge:4%}
+.aryabhata{--side:2%;--edge:2.4%;--h:3.8%;--v:5%;clip-path:inset(2.4% 2%)}
+.airmail{--h:3.5%;--v:5.7%;--edge:6%}
+.album{
+  width:min(450px,91vw);max-height:90dvh;overscroll-behavior:contain;
+  background:var(--paper) url(assets/grain.svg);background-blend-mode:soft-light;
+  color:var(--ink);padding:30px 24px 26px;border:0;border-radius:3px;text-align:center;
+  box-shadow:0 12px 70px #26190032
+}
+.album::backdrop{background:#25201970;backdrop-filter:blur(4px)}
+html:has(.album[open]){overflow:hidden}
+.album button:not(.return){width:43px;height:43px;display:grid;place-items:center;position:absolute;top:133px;border-radius:100%}
+.album button:not(.return):hover{background:#2c24100b}
+.album .previous{left:14px}
+.album .next{right:14px}
+.album button.close-book:not(.return){top:8px;right:8px}
+.leaf:not([hidden]){animation:show .22s ease-out}
+.specimen{height:200px;display:flex;align-items:center;justify-content:center;mix-blend-mode:multiply}
+.specimen>*{width:min(70%,250px);transform:rotate(-4deg)}
+.specimen .quill{width:122px;max-width:48%}
+.leaf h2{font-size:1.4rem;line-height:1;margin:8px 0}
+.leaf .dateline{font-size:12px}
+.leaf p{display:grid;place-items:center;min-height:106px;max-width:320px;margin:20px auto 15px;transform:rotate(-2deg);text-wrap:balance;font:510 26px/1.2 Hand,cursive;color:var(--blue)}
+.leaf>a,.leaf .return{font:490 14px/1.4 Geist,sans-serif;display:inline-flex;align-items:center;gap:8px;min-height:40px;text-underline-offset:4px;text-decoration:underline;text-decoration-color:#aaa191}
+.leaf>a img{width:16px}
+@media(max-width:780px){
+ .stamp.portrait{width:72px}
+ .stamp:has(.wheel,.trumpets,.aryabhata){width:125px}
+}
+@media(max-width:550px){
+ .stamp.portrait{width:62px}
+ .stamp:has(.wheel,.trumpets,.aryabhata){width:min(27vw,105px)}
+ .album{padding-inline:16px}
+ .album .previous{left:4px}
+ .album .next{right:4px}
+ .specimen>*{max-width:67%}
+ .leaf p{font-size:24px}
+}
+.leaf .dateline:nth-of-type(3){min-height:40px;text-wrap:balance}
+@media(max-width:360px){
+  .leaf h2{font-size:1.22rem}
+  .leaf p{font-size:22px;margin:12px auto}
 }

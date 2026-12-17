@@ -1,3 +1,4 @@
+import { stampBook } from './stamps.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -25,9 +26,7 @@ const posts = [
 
 const icon = name => `<img src="$root/assets/${name}.svg" alt="">`;
 const out = icon('arrow-up-right');
-const stamp = `<span class="postage" role="img" aria-label="Ashoka Chakra inside a vintage Indian postage stamp">
-          <img class="chakra" src="$root/assets/ashoka-chakra.svg" width="84" height="84" alt="">
-        </span>`;
+
 const preview = text('preview.html');
 
 function page(route, title, description, body, post) {
@@ -39,6 +38,7 @@ function page(route, title, description, body, post) {
   const dateline = route
     ? `<a class="back" href="$root/${back[0]}">${icon('arrow-left')}${back[1]}</a><br>${post ? post.meta : 'Krishna Rathore'}`
     : 'Gurgaon, India<br><time datetime="2026-12-18">18 December 2026</time>';
+  const {button,dialog} = stampBook(route);
   const photos = !route || route==='projects';
   const html = `<!doctype html>
 <html lang="en">
@@ -64,7 +64,7 @@ function page(route, title, description, body, post) {
     <article${post ? ' class="essay"' : ''} aria-label="${escape(title)}">
       <header>
         <div class="dateline">${dateline}</div>
-        ${stamp}
+        ${button}
       </header>
 ${body}
     </article>
@@ -88,6 +88,7 @@ ${body}
     </footer>
   </main>
 ${photos ? preview : ''}
+${dialog}
 </body>
 </html>
 `;

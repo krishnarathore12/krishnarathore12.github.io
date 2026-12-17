@@ -14,17 +14,15 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="icon" type="image/svg+xml" sizes="any" href="../favicon.svg">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="../letter.css?v=8704584569">
-  <script defer src="../letter.js?v=2678d2a1af"></script>
+  <link rel="stylesheet" href="../letter.css?v=79d4730723">
+  <script defer src="../letter.js?v=dc74b4c09a"></script>
 </head>
 <body id="top">
   <main id="content">
     <article aria-label="Contact">
       <header>
         <div class="dateline"><a class="back" href="../"><img src="../assets/arrow-left.svg" alt="">Back to my letter</a><br>Krishna Rathore</div>
-        <span class="postage" role="img" aria-label="Ashoka Chakra inside a vintage Indian postage stamp">
-          <img class="chakra" src="../assets/ashoka-chakra.svg" width="84" height="84" alt="">
-        </span>
+        <button type="button" class="stamp " aria-label="Open stamp book — Air mail" aria-haspopup="dialog" title="Open my stamp book" disabled><img src="../assets/stamps/airmail.jpg" class="issue airmail" alt=""></button>
       </header>
       <h1>Write to me.</h1>
       <p>If you’ve tried something I built, I’d love to hear how it went. What worked? What got in your way?</p>
@@ -50,5 +48,60 @@
     </footer>
   </main>
 
+  <dialog class="album" aria-label="Krishna’s stamp book">
+    <button class="close-book" type="button" aria-label="Close stamp book" autofocus><img src="../assets/x.svg" alt=""></button>
+    <div aria-live="polite" aria-atomic="true">
+    <section class="leaf" hidden>
+      <div class="dateline">Stamp 1 of 6</div>
+      <div class="specimen"><span class="postage"><img class="chakra" src="../assets/ashoka-chakra.svg" width="84" height="84" alt=""></span></div>
+      <h2>Ashoka Chakra</h2>
+      <div class="dateline">Adapted from a 1947 India Post stamp</div>
+      <p>What’s one everyday thing you wish your computer did a little better?</p>
+      <a href="../">My letter <img alt="" src="../assets/arrow-right.svg"></a>
+    </section>
+    <section class="leaf" hidden>
+      <div class="dateline">Stamp 2 of 6</div>
+      <div class="specimen"><img src="../assets/stamps/quill.jpg" class="issue quill" alt=""></div>
+      <h2>Quill and inkwell</h2>
+      <div class="dateline">India Post · Republic Day, 1950</div>
+      <p>If you had to write a page by hand tonight, who would you write it for?</p>
+      <a href="../blog/">Writing <img alt="" src="../assets/arrow-right.svg"></a>
+    </section>
+    <section class="leaf" hidden>
+      <div class="dateline">Stamp 3 of 6</div>
+      <div class="specimen"><img src="../assets/stamps/wheel.jpg" class="issue wheel" alt=""></div>
+      <h2>The spinning wheel</h2>
+      <div class="dateline">India Post · Republic Day, 1950</div>
+      <p>If a machine could do all your work, what would you still do by hand?</p>
+      <a href="../blog/but-what-after-agi/">But What After AGI? <img alt="" src="../assets/arrow-right.svg"></a>
+    </section>
+    <section class="leaf" hidden>
+      <div class="dateline">Stamp 4 of 6</div>
+      <div class="specimen"><img src="../assets/stamps/trumpets.jpg" class="issue trumpets" alt=""></div>
+      <h2>A first hello</h2>
+      <div class="dateline">India Post · Republic Day, 1950</div>
+      <p>What’s something you’d put on the internet if only one friend could see it?</p>
+      <a href="../blog/hello-world/">Hello World <img alt="" src="../assets/arrow-right.svg"></a>
+    </section>
+    <section class="leaf" hidden>
+      <div class="dateline">Stamp 5 of 6</div>
+      <div class="specimen"><img src="../assets/stamps/aryabhata.jpg" class="issue aryabhata" alt=""></div>
+      <h2>Aryabhata</h2>
+      <div class="dateline">India Post · Aryabhata satellite, 1975</div>
+      <p>What’s the smallest thing you’ve ever built that someone still uses?</p>
+      <a href="../projects/">Projects <img alt="" src="../assets/arrow-right.svg"></a>
+    </section>
+    <section class="leaf">
+      <div class="dateline">Stamp 6 of 6</div>
+      <div class="specimen"><img src="../assets/stamps/airmail.jpg" class="issue airmail" alt=""></div>
+      <h2>Air mail</h2>
+      <div class="dateline">India Post · 12 annas, 1947</div>
+      <p>Who would be surprised to get a letter from you today?</p>
+      <button class="return" type="button">Back to this page</button>
+    </section>
+    </div>
+    <button class="previous" type="button" aria-label="Previous stamp"><img src="../assets/arrow-left.svg" alt=""></button>
+    <button class="next" type="button" aria-label="Next stamp"><img src="../assets/arrow-right.svg" alt=""></button>
+  </dialog>
 </body>
 </html>
